@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devarshi — Table QR generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0807;color:#f6efe4;font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}h1{font:700 30px 'Playfair Display',serif;color:#d4af37;margin:0 0 6px}p{color:#a89a88;margin:4px 0 14px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:22px}label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a89a88}input{display:block;margin-top:4px;padding:11px 14px;border-radius:12px;border:1px solid #4a3f2a;background:#17120f;color:inherit;font:inherit}#base{width:min(520px,90vw)}button{padding:11px 22px;border-radius:99px;border:0;background:linear-gradient(135deg,#f3d98b,#d4af37);color:#1a1206;font-weight:600;cursor:pointer}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.tent{background:#fff;color:#1a1206;border-radius:20px;padding:20px;text-align:center;border:6px double #d4af37;break-inside:avoid}.tent .t{font:700 26px 'Playfair Display',serif;letter-spacing:.14em}.tent small{display:block;color:#7a6a4c;letter-spacing:.2em;font-size:10px}.tent .n{font:700 38px 'Playfair Display',serif;margin:8px 0}.tent .q{display:flex;justify-content:center;margin:8px 0}.tent .s{font-size:12px;color:#5a4a2c}
+@media print{body{background:#fff;padding:0}.bar,h1,p.mu{display:none}.sheet{gap:10px}}
+</style></head><body>
+<h1>Table QR generator</h1><p class="mu">Enter the web address where you uploaded the app (for example your GitHub Pages or Netlify link). Each QR opens the restaurant straight at that table — no scanning app screen, no typing.</p>
+<div class="bar"><label>App address (URL)<input id="base" placeholder="https://yourname.github.io/devarshi/"></label><label>Number of tables<input id="n" type="number" min="1" max="60" value="16" style="width:120px"></label><button id="go" type="button">Generate</button><button id="pr" type="button">🖨 Print</button></div>
+<div class="sheet" id="sheet"></div>
+<script src="js/qr.js"></script>
+<script>
+var base=document.getElementById('base');base.value=(location.protocol.indexOf('http')===0?location.href.replace(/qr\.html.*$/,'index.html'):'');
+function make(){var u=base.value.trim();if(!u){alert('Please enter the app address first');return}var n=+document.getElementById('n').value||16,sh=document.getElementById('sheet');sh.innerHTML='';var wd=document.createElement('div');wd.className='tent';wd.innerHTML='<div class="t">DEVARSHI</div><small>MESSAGE FROM THE HOST</small><div class="n" style="font-size:26px">शुभकामनाएँ 🙏</div><div class="q"></div><div class="s">Scan for best wishes from Nikhil</div>';sh.appendChild(wd);var ed=document.createElement('div');ed.className='tent';ed.innerHTML='<div class="t">DEVARSHI</div><small>PURE VEG · FINE DINING</small><div class="n" style="font-size:24px">Choose your table</div><div class="q"></div><div class="s">Scan, then pick your table number</div>';sh.appendChild(ed);AUQR(ed.querySelector('.q'),u.replace(/[?#].*$/,''),170);AUQR(wd.querySelector('.q'),u.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')+'wish.html',170);
+ for(var i=1;i<=n;i++){var d=document.createElement('div');d.className='tent';d.innerHTML='<div class="t">DEVARSHI</div><small>PURE VEG · FINE DINING</small><div class="n">Table '+i+'</div><div class="q"></div><div class="s">Scan to view the menu, order and pay</div>';sh.appendChild(d);
+  var link=u.replace(/[?#].*$/,'')+'?t='+i;AUQR(d.querySelector('.q'),link,170)}}
+document.getElementById('go').onclick=make;document.getElementById('pr').onclick=function(){window.print()};
+</script></body></html>

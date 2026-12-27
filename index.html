@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0807">
+<meta name="description" content="Devarshi Restaurant — 100% pure vegetarian fine dining. Order from your table, track your meal live and play while you wait.">
+<meta property="og:title" content="Devarshi Restaurant — Pure Veg Fine Dining">
+<meta property="og:image" content="assets/owner.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0807'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23d4af37' font-family='serif'%3ED%3C/text%3E%3C/svg%3E">
+<title>Devarshi Restaurant — Pure Veg Fine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></svg>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app" id="frame">
+
+ <!-- FRONT PAGE: welcome · introduction · host -->
+ <section class="scr on" id="front">
+  <div class="liqbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i id="mouseblob"></i></div>
+  <div class="fwrap">
+   <div class="fl1">
+    <p class="eb">🌱 100% PURE VEG · SATTVIC FINE DINING</p>
+    <h1 class="serif fh">Devarshi</h1><p class="fsub">R E S T A U R A N T</p>
+    <p class="fint">Welcome. Every dish here is <b>completely vegetarian</b> — cooked fresh with the simplicity of a Gurukul kitchen and the finesse of five-star dining. Order straight from your table, watch your meal being prepared live, and play something while you wait.</p>
+    <div class="fpills"><span>🌱 Pure veg kitchen</span><span>🪔 Sattvic &amp; Jain options</span><span>📡 Live order tracker</span><span>🎮 Games while you wait</span></div>
+    <div class="fform card">
+     <div id="tbinfo" class="tbinfo"></div>
+     <div class="fl" id="tselw">Choose your table<div class="tgrid" id="tgrid" role="group" aria-label="Table number"></div></div>
+     <label class="fl">Your name <span class="mu">(optional)</span><input id="wn" placeholder="e.g. Nikhil" autocomplete="given-name"></label>
+     <div class="fl">Guests<div class="stp"><button type="button" id="gm" aria-label="Fewer guests">−</button><b id="gc">2</b><button type="button" id="gp" aria-label="More guests">+</button></div></div>
+     <button class="gbtn big" id="enter" type="button">Start dining →</button>
+    </div>
+   </div>
+   <aside class="fl2">
+    <div class="owner card">
+     <div class="blobw"><i class="blob"></i><img src="assets/owner.webp" alt="Nikhil Arya Prajapati, founder and host"></div>
+     <p class="eb">FOUNDER &amp; HOST</p><h2 class="serif">Nikhil Arya Prajapati</h2>
+     <p class="mu">Java developer and B.Sc. Computer Science student — also a medal-winning boxer, kabaddi player and yoga practitioner. Raised in the Gurukul tradition, he built Devarshi around one belief: food should be pure, simple and served with discipline.</p>
+     <div class="ochips"><span>☕ Java · Backend</span><span>🥊 Boxing</span><span>🧘 Yoga</span><span>🪔 Gurukul values</span></div>
+     <div class="olinks"><a href="mailto:nikhilaryaprajapati122@gmail.com">✉ Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/nikhil-arya-prajapati-45a154433/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/nikhilaryaprajapati122">GitHub</a><a target="_blank" rel="noopener" href="https://instagram.com/remover12_34">Instagram</a></div>
+    </div>
+    <div class="card hours"><b class="serif">Open daily</b><p>🕐 Lunch 12:30–15:30 · Dinner 19:00–23:30</p><p>📶 Free Wi‑Fi · ♿ Accessible · 🅿 Valet</p></div>
+   </aside>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 120 480 0 720 50 C960 100 1200 10 1440 60 L1440 120 L0 120Z" fill="rgba(212,175,55,.12)"/><path d="M0 80 C260 20 520 120 780 70 C1040 20 1240 100 1440 70 L1440 120 L0 120Z" fill="rgba(122,31,43,.25)"/></svg>
+ </section>
+
+ <!-- MAIN APP -->
+ <section class="scr" id="main">
+  <header class="top"><button class="brand serif" data-go="home" type="button">DEVARSHI</button><span class="tbl" id="tblChip">Table —</span><nav class="dnav" aria-label="Sections"><button data-go="menu" type="button">Menu</button><button data-go="track" type="button">Orders</button><button data-go="play" type="button">Play</button><button data-go="bill" type="button">Bill</button></nav><span class="sp"></span><button class="icb" id="cartBtn" data-go="cart" type="button" aria-label="Cart">🛒<i id="cartN">0</i></button></header>
+  <main id="views">
+   <div class="view on" id="v-home"></div><div class="view" id="v-menu"></div><div class="view" id="v-cart"></div><div class="view" id="v-track"></div>
+   <div class="view" id="v-play"></div><div class="view" id="v-bill"></div><div class="view" id="v-pay"></div><div class="view" id="v-done"></div>
+  </main>
+  <nav class="dock" id="dock" aria-label="Quick menu"><div class="radial" id="radial"></div><button class="plate" id="plate" type="button" aria-label="Open quick menu" aria-expanded="false"><span>🍽</span></button></nav>
+ </section>
+
+ <div id="splash" aria-live="polite"><div class="spl"><div class="blobw sm"><i class="blob"></i><img src="assets/owner.webp" alt=""></div><h2 class="serif">Devarshi</h2><p class="eb">PURE VEG · FINE DINING</p><p class="spt" id="splt">Welcome</p><p class="mu">शुभ भोजन 🙏 · Opening your menu…</p><div class="spb"><i></i></div></div></div>
+ <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sbody" id="sbody"></div></div>
+ <div id="toast" aria-live="polite"></div><canvas id="cf" aria-hidden="true"></canvas>
+</div>
+<script src="js/config.js" defer></script><script src="js/data.js" defer></script><script src="js/qr.js" defer></script><script src="js/store.js" defer></script><script src="js/app.js" defer></script><script src="js/wait.js" defer></script><script src="js/games.js" defer></script><script src="js/pay.js" defer></script><script src="js/front.js" defer></script>
+</body>
+</html>

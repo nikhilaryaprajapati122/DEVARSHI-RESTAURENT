@@ -1,0 +1,7 @@
+{
+  "name": "devarshi-restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Devarshi — pure-veg QR table ordering, kitchen display and admin panel (plain HTML/CSS/JS)",
+  "scripts": { "start": "node server.js" }
+}
