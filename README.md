@@ -39,17 +39,6 @@ the kitchen and admin run everything from a staff panel.
 | `js/data.js` | The 100 % vegetarian menu (27 dishes) — edit freely |
 | `css/`, `js/`, `assets/` | Styles, scripts, host photo |
 
-## The QR codes (`qr-codes/`)
-| Card | What happens when scanned |
-|------|---------------------------|
-| `00-Devarshi-Entrance-QR-choose-table.png` | Opens the **front page** (welcome, introduction, host photo). The guest taps their own table number (1–16), then **Start dining**. |
-| `Table-01.png` … `Table-16.png` | Opens the restaurant **instantly at that table** — short welcome splash, then the menu. No form, no scanner screen. |
-| `00-Devarshi-Wishes-QR.png` | Opens the **best-wishes page** with the host's photo. (The QR printed on every receipt does the same.) |
-
-These cards currently point to the **preview link** (`claude.ai/artifact/…`), which only you can open until you share it.
-**For real customers:** host the folder (GitHub Pages / Netlify / any host), open `qr.html` on the live site, and print the new cards — they will contain *your* website address.
-URL formats understood by the app: `…/index.html?t=7` or `…/index.html#t7` (table 7). Without a table number the front page asks for one.
-
 ## Guest experience
 - **Front page:** welcome, introduction of Devarshi (100 % pure veg, sattvic/Jain options), the host (Nikhil Arya Prajapati, photo, links), opening hours, liquid-glass visuals.
 - **Dashboard:** Journey Dial (Arrived → Ordered → Cooking → Served → Billing → Paid), live **kitchen load** tank (computed from open orders), offers with countdown, chef's picks, announcements.
